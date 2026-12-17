@@ -107,9 +107,9 @@
             <artifactId>flyway-maven-plugin</artifactId>
             <version>9.8.1</version>
             <configuration>
-                <url>jdbc:postgresql://localhost/eventostec</url>
-                <user>postgres</user>
-                <password>password</password>
+                <url>${env.DB_URL}</url>
+                <user>${env.DB_USER}</user>
+                <password>${env.DB_PASS}</password>
                 <schemas>
                     <schema>public</schema>
                 </schemas>
