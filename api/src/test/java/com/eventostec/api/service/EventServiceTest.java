@@ -1,6 +1,7 @@
 package com.eventostec.api.service;
 
 import com.eventostec.api.domain.event.*;
+import com.eventostec.api.mappers.EventMapper;
 import com.eventostec.api.repositories.EventRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,9 @@ class EventServiceTest {
     @Mock
     private EventRepository repository;
 
+    @Mock
+    private EventMapper eventMapper;
+
     @InjectMocks
     private EventService eventService;
 
@@ -49,7 +53,7 @@ class EventServiceTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        eventService = new EventService(s3Client, addressService, couponService, repository);
+        eventService = new EventService(s3Client, addressService, couponService, repository, eventMapper);
         // Configurando valores diretamente nos atributos usando ReflectionTestUtils
         ReflectionTestUtils.setField(eventService, "adminKey", adminKey);
         ReflectionTestUtils.setField(eventService, "bucketName", bucketName);
@@ -62,6 +66,7 @@ class EventServiceTest {
         EventRequestDTO requestDTO = new EventRequestDTO("Evento Teste", "Descrição do evento", new Date().getTime(), "Cidade Teste", "UF", true, "https://evento.com", null);
         Event event = new Event();
 
+        when(eventMapper.toEntity(any(EventRequestDTO.class), anyString())).thenReturn(event);
         when(repository.save(any(Event.class))).thenReturn(event);
 
         Event savedEvent = eventService.createEvent(requestDTO);
