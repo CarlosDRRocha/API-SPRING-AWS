@@ -18,6 +18,9 @@ events with image upload to **Amazon S3**, discount coupons, PostgreSQL with
 | `GET` | `/api/event/search` | Search events |
 | `POST` | `/api/coupon/event/{eventId}` | Create coupon for an event |
 
+Interactive documentation: `/swagger-ui.html` (spec at `/v3/api-docs`).
+Disable in production with `SPRINGDOC_ENABLED=false`.
+
 ## Running locally
 
 Prerequisites: Java 21, Docker (for PostgreSQL).
