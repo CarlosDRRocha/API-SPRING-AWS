@@ -1,29 +1,48 @@
-<h1 align="center"> API COM SPRING E AWS </h1>
+# EventosTec API — Spring Boot + AWS
 
-<p align="center">
-Projeto Pessoal para estudos de tecnologias JAVA, SPRING, POSTEGREAQL E AWS.
-</p>
+[![CI](https://github.com/CarlosDRRocha/API-SPRING-AWS/actions/workflows/ci.yml/badge.svg)](https://github.com/CarlosDRRocha/API-SPRING-AWS/actions/workflows/ci.yml)
 
+REST API for event management built with **Java 21** and **Spring Boot 3.3**:
+events with image upload to **Amazon S3**, discount coupons, PostgreSQL with
+**Flyway** migrations, MapStruct DTO mapping, validation, and unit tests
+(JUnit 5 + Mockito, JaCoCo coverage).
 
-<br>
+## Endpoints
 
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/event` | Create event (multipart, with image upload to S3) |
+| `GET` | `/api/event` | List events |
+| `GET` | `/api/event/{eventId}` | Get event by id |
+| `GET` | `/api/event/filter` | Filter events |
+| `GET` | `/api/event/search` | Search events |
+| `POST` | `/api/coupon/event/{eventId}` | Create coupon for an event |
 
-🛠 Tecnologias
+## Running locally
 
-Esse projeto foi desenvolvido com as seguintes tecnologias:
+Prerequisites: Java 21, Docker (for PostgreSQL).
 
-<p>
-  <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white"/>
-  <img src="https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white"/>
-  <img src="https://img.shields.io/badge/PostgreSQL-000?style=for-the-badge&logo=postgresql"/>
-  <img src="https://img.shields.io/badge/AWS-000.svg?style=for-the-badge&logo=amazon-aws&logoColor=white"/>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+```bash
+cd api
+docker compose up -d          # PostgreSQL (set DB_PASS in your environment)
+export DB_URL=jdbc:postgresql://localhost:5432/eventostec
+export DB_USER=admin
+export DB_PASS=<your-local-password>
+export AWS_ACCESS_KEY=...     # only needed for S3 image upload
+export AWS_SECRET_KEY=...
+./mvnw spring-boot:run        # http://localhost:8080
+./mvnw verify                 # tests + coverage
+```
 
-</p>
+Credentials are read from environment variables only — nothing secret is
+committed to this repository.
 
+## Stack
 
-Desenvolvido por [Carlos Daniel Ribeiro Rocha]([https://linkedin.com/in/alan-barroncas](https://www.linkedin.com/in/carlos-daniel-ribeiro-rocha-3a3791255/)) 🚀
+Java 21 · Spring Boot 3.3 · Spring Data JPA · PostgreSQL · Flyway ·
+AWS SDK (S3) · MapStruct · Lombok · Docker · JUnit 5 · Mockito
+
+## Author
+
+Carlos Daniel Ribeiro Rocha — [GitHub](https://github.com/CarlosDRRocha) ·
+[LinkedIn](https://www.linkedin.com/in/carlos-daniel-ribeiro-rocha-3a3791255/)

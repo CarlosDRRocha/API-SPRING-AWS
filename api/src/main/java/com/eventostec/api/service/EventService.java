@@ -12,7 +12,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -42,9 +41,7 @@ public class EventService {
     private final AddressService addressService;
     private final CouponService couponService;
     private final EventRepository repository;
-
-    @Autowired
-    private EventMapper mapper;
+    private final EventMapper mapper;
 
     public Event createEvent(EventRequestDTO data) {
         String imgUrl = "";
