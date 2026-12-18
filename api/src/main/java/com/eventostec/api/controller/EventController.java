@@ -10,12 +10,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
 @RestController
+@Tag(name = "Events", description = "Event management")
 @RequiredArgsConstructor
 @RequestMapping("/api/event")
 public class EventController {

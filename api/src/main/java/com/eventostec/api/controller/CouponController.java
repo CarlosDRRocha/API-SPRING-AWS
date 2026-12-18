@@ -6,10 +6,12 @@ import com.eventostec.api.service.CouponService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.util.UUID;
 
 @RestController
+@Tag(name = "Coupons", description = "Discount coupons")
 @RequestMapping("/api/coupon")
 @RequiredArgsConstructor
 public class CouponController {
